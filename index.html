@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Alternatives — Executive Due-Diligence Report | MorpheLabs</title>
+<style>
+:root{
+  --bg:#0F172A; --card:#111827; --accent:#3B82F6; --success:#10B981;
+  --warning:#F59E0B; --danger:#EF4444; --text:#F8FAFC; --muted:#94A3B8;
+  --border:#1E293B; --card2:#161f33;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  line-height:1.6; font-size:15px;
+}
+h1,h2,h3,h4{font-family:'Inter',system-ui,sans-serif; letter-spacing:-0.01em; font-weight:700;}
+a{color:var(--accent); text-decoration:none;}
+.wrap{display:flex; max-width:1600px; margin:0 auto;}
+/* SIDEBAR */
+.sidebar{
+  width:270px; flex-shrink:0; position:sticky; top:0; height:100vh; overflow-y:auto;
+  background:var(--card); border-right:1px solid var(--border); padding:28px 18px;
+}
+.sidebar .brand{font-size:13px; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:4px;}
+.sidebar .brand strong{color:var(--text); display:block; font-size:17px; letter-spacing:0; margin-top:2px;}
+.sidebar nav{margin-top:28px;}
+.sidebar nav a{
+  display:block; padding:8px 10px; border-radius:6px; color:var(--muted);
+  font-size:13.5px; margin-bottom:2px; border-left:2px solid transparent;
+}
+.sidebar nav a:hover{background:var(--card2); color:var(--text);}
+.sidebar nav a.active{color:var(--accent); border-left:2px solid var(--accent); background:var(--card2);}
+.sidebar .tag{
+  margin-top:30px; padding:12px; background:var(--card2); border-radius:8px; border:1px solid var(--border);
+  font-size:12px; color:var(--muted);
+}
+/* MAIN */
+main{flex:1; min-width:0; padding:40px 56px 120px;}
+.hero{border-bottom:1px solid var(--border); padding-bottom:32px; margin-bottom:40px;}
+.hero .eyebrow{color:var(--accent); font-size:12.5px; text-transform:uppercase; letter-spacing:0.14em; font-weight:600;}
+.hero h1{font-size:34px; margin-top:10px; max-width:820px;}
+.hero p.sub{color:var(--muted); margin-top:14px; max-width:680px; font-size:15px;}
+.hero .meta{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap;}
+.hero .meta div{font-size:12.5px; color:var(--muted);}
+.hero .meta div strong{display:block; color:var(--text); font-size:14px; margin-top:2px;}
+
+section{scroll-margin-top:24px; margin-bottom:64px;}
+section h2{font-size:24px; margin-bottom:6px; display:flex; align-items:center; gap:10px;}
+section h2 .num{color:var(--accent); font-size:14px; font-weight:700; background:rgba(59,130,246,0.12); padding:3px 9px; border-radius:5px;}
+section > p.lede{color:var(--muted); max-width:780px; margin-bottom:26px; font-size:14.5px;}
+h3{font-size:18px; margin:24px 0 10px;}
+h4{font-size:14.5px; margin:16px 0 8px; color:var(--text);}
+p{margin-bottom:12px; color:#E2E8F0; font-size:14.5px;}
+ul{margin:0 0 12px 20px; color:#E2E8F0; font-size:14.5px;}
+li{margin-bottom:5px;}
+
+/* KPI CARDS */
+.kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:20px 0 32px;}
+.kpi{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px;}
+.kpi .label{font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:8px;}
+.kpi .value{font-size:24px; font-weight:700;}
+.kpi .value.success{color:var(--success);} .kpi .value.warning{color:var(--warning);} .kpi .value.danger{color:var(--danger);} .kpi .value.accent{color:var(--accent);}
+.kpi .note{font-size:12px; color:var(--muted); margin-top:6px;}
+
+/* CARDS */
+.card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:26px 28px; margin-bottom:20px;}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+@media(max-width:1000px){.grid2,.grid3{grid-template-columns:1fr;} .kpi-grid{grid-template-columns:repeat(2,1fr);}}
+
+.platform-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; flex-wrap:wrap; gap:10px;}
+.platform-header h3{margin:0; font-size:21px;}
+.badge{display:inline-block; padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:600; letter-spacing:0.02em;}
+.badge.success{background:rgba(16,185,129,0.15); color:var(--success); border:1px solid rgba(16,185,129,0.3);}
+.badge.warning{background:rgba(245,158,11,0.15); color:var(--warning); border:1px solid rgba(245,158,11,0.3);}
+.badge.danger{background:rgba(239,68,68,0.15); color:var(--danger); border:1px solid rgba(239,68,68,0.3);}
+.badge.accent{background:rgba(59,130,246,0.15); color:var(--accent); border:1px solid rgba(59,130,246,0.3);}
+.badge.muted{background:rgba(148,163,184,0.12); color:var(--muted); border:1px solid rgba(148,163,184,0.25);}
+
+.field-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:4px 24px; margin:14px 0;}
+.field{padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:12px; font-size:13.5px;}
+.field .k{color:var(--muted);}
+.field .v{color:var(--text); font-weight:500; text-align:right;}
+
+.claimbox{border-left:3px solid; border-radius:6px; padding:10px 14px; margin:10px 0; font-size:13.5px; background:var(--card2);}
+.claimbox.vendor{border-color:var(--warning);}
+.claimbox.independent{border-color:var(--accent);}
+.claimbox.analyst{border-color:var(--success);}
+.claimbox .lbl{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:4px;}
+.claimbox.vendor .lbl{color:var(--warning);}
+.claimbox.independent .lbl{color:var(--accent);}
+.claimbox.analyst .lbl{color:var(--success);}
+
+.sw-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;}
+.sw-col h4{margin-top:0;}
+.sw-col.strengths h4{color:var(--success);}
+.sw-col.weaknesses h4{color:var(--danger);}
+
+/* TABLES */
+.table-wrap{overflow-x:auto; border-radius:10px; border:1px solid var(--border);}
+table{width:100%; border-collapse:collapse; font-size:13px; background:var(--card);}
+th{background:var(--card2); text-align:left; padding:11px 14px; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); border-bottom:1px solid var(--border); white-space:nowrap;}
+td{padding:11px 14px; border-bottom:1px solid var(--border); color:#E2E8F0; white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(59,130,246,0.04);}
+td.center{text-align:center;}
+.yes{color:var(--success); font-weight:700;}
+.no{color:var(--danger); font-weight:700;}
+.partial{color:var(--warning); font-weight:700;}
+.rowlabel{font-weight:700; color:var(--text);}
+
+/* SCORE BAR */
+.scorebar{display:flex; align-items:center; gap:8px;}
+.scorebar .track{flex:1; height:6px; background:var(--border); border-radius:3px; overflow:hidden; min-width:60px;}
+.scorebar .fill{height:100%; border-radius:3px;}
+.scorebar .num{font-size:12px; color:var(--muted); width:32px; text-align:right;}
+
+/* RISK MATRIX */
+.risk-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:2px; margin:20px 0; border:1px solid var(--border); border-radius:10px; overflow:hidden;}
+.risk-cell{padding:16px 10px; text-align:center; font-size:12px; min-height:70px; display:flex; align-items:center; justify-content:center;}
+.risk-head{background:var(--card2); font-weight:700; font-size:11px; text-transform:uppercase; color:var(--muted); padding:10px;}
+
+/* VERDICT BANNER */
+.verdict{
+  background:linear-gradient(135deg, rgba(59,130,246,0.12), rgba(16,185,129,0.08));
+  border:1px solid rgba(59,130,246,0.35); border-radius:14px; padding:32px 36px; margin:24px 0 40px;
+}
+.verdict .eyebrow{color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;}
+.verdict h2{font-size:28px; margin:10px 0 12px; border:none;}
+.verdict p{font-size:15px; max-width:900px; color:#E2E8F0;}
+
+/* RECOMMENDATION CARDS */
+.rec-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0;}
+.rec-card{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px;}
+.rec-card .cat{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); font-weight:700; margin-bottom:8px;}
+.rec-card .winner{font-size:18px; font-weight:700; margin-bottom:6px;}
+.rec-card .why{font-size:12.5px; color:var(--muted);}
+
+/* TOC / fit table */
+.fit-excellent{color:var(--success); font-weight:700;}
+.fit-good{color:var(--accent); font-weight:700;}
+.fit-moderate{color:var(--warning); font-weight:700;}
+.fit-poor{color:var(--danger); font-weight:700;}
+
+.roadmap{border-left:2px solid var(--border); margin-left:8px; padding-left:24px;}
+.roadmap .phase{position:relative; padding-bottom:26px;}
+.roadmap .phase::before{content:''; position:absolute; left:-29px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--bg);}
+.roadmap .phase .ptitle{font-weight:700; font-size:14.5px; margin-bottom:4px;}
+.roadmap .phase .pdays{font-size:11.5px; color:var(--accent); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;}
+
+.source-note{font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:14px; margin-top:14px;}
+.divider{height:1px; background:var(--border); margin:40px 0;}
+footer{border-top:1px solid var(--border); padding-top:24px; margin-top:60px; color:var(--muted); font-size:12.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="sidebar">
+  <div class="brand">MorpheLabs · Confidential</div>
+  <div class="brand"><strong>Coding Agent Due Diligence</strong></div>
+  <nav id="toc">
+    <a href="#s1">01 · Executive Summary</a>
+    <a href="#s2">02 · Platform Deep Dives</a>
+    <a href="#s3">03 · Feature Comparison</a>
+    <a href="#s4">04 · Developer Experience</a>
+    <a href="#s5">05 · Agent Capability</a>
+    <a href="#s6">06 · Security & Risk</a>
+    <a href="#s7">07 · Real-World Adoption</a>
+    <a href="#s8">08 · MorpheLabs Fit</a>
+    <a href="#s9">09 · Decision Matrix</a>
+    <a href="#s10">10 · Final Recommendation</a>
+    <a href="#s11">11 · MorpheLabs Roadmap</a>
+  </nav>
+  <div class="tag">Prepared for engineering leadership. Distinguishes Vendor Claims, Independent Findings, and Analyst Assessment throughout. Sourced from official docs, GitHub repositories, and independent coverage as of July 22, 2026.</div>
+</aside>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">Executive Research Report — AI Infrastructure</div>
+    <h1>Free & Open-Source Alternatives to Claude Code: A Due-Diligence Assessment</h1>
+    <p class="sub">A structured evaluation of Mimo Code, Z Code, Qwen Code, OpenCode, and Cline against MorpheLabs' needs across internal development, AI automation, agent development, client delivery, and self-hosted infrastructure.</p>
+    <div class="meta">
+      <div>Prepared by<strong>Senior AI Infrastructure Research Analyst</strong></div>
+      <div>Date<strong>July 22, 2026</strong></div>
+      <div>Platforms evaluated<strong>5</strong></div>
+      <div>Classification<strong>Internal — Engineering Leadership</strong></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section id="s1">
+    <h2><span class="num">01</span>Executive Summary</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">Most Production-Ready</div><div class="value success">OpenCode</div><div class="note">MIT · ~160K+ stars · client/server arch</div></div>
+      <div class="kpi"><div class="label">Best for Agent Development</div><div class="value accent">OpenCode</div><div class="note">Provider-agnostic, MCP, LSP feedback loop</div></div>
+      <div class="kpi"><div class="label">Best Self-Hosted Stack</div><div class="value accent">Qwen Code</div><div class="note">Apache 2.0 tool + Apache 2.0 open-weight models</div></div>
+      <div class="kpi"><div class="label">Highest Adoption Risk</div><div class="value danger">Z Code</div><div class="note">App licensing unclear; subscription-gated model</div></div>
+    </div>
+    <p>2026 has been the most disruptive year yet for AI coding tools. Anthropic's Claude Code set the standard for terminal-native, agentic software engineering, but a wave of free and open-source challengers — several from Chinese AI labs — has emerged to close the gap on both capability and cost. For MorpheLabs, this matters because coding-agent choice is no longer just a developer-experience decision; it is now an infrastructure, procurement, and geopolitical-risk decision.</p>
+    <p>Chinese labs (Xiaomi, Zhipu/Z.ai, Alibaba) are entering this market for three converging reasons. First, their underlying foundation models — MiMo, GLM, and Qwen — have reached benchmark parity or near-parity with Western frontier models on coding tasks (SWE-bench, Terminal-Bench) at a fraction of the subscription cost. Second, distributing a free or low-cost coding harness is an effective, low-friction channel to drive usage of a lab's own model and cloud API — the harness is a customer-acquisition tool, not a profit center in itself. Third, geopolitical friction around access to U.S. frontier models has created a real incentive for both individual developers and enterprises outside the U.S. to diversify away from single-vendor dependency; <cite index="12-8,12-9">Z.ai's public launch of ZCode was timed the same week that U.S. export-control action affected access to Anthropic's most advanced models for some users, and Zhipu explicitly marketed its open GLM-5.2 release as a lower-cost alternative</cite>.</p>
+    <p>Open-source coding agents broadly are gaining momentum for reasons independent of any single lab: developers increasingly want provider flexibility (the ability to swap models without rewriting workflows), auditability of the agent loop itself, and freedom from per-seat subscription pricing. OpenCode's rise to the most-starred project in the category, and Cline's sustained growth as the leading VS Code-native agent, both reflect this pull toward tools whose source and licensing terms a company can actually read and self-host.</p>
+    <p><strong>Key findings:</strong> OpenCode is the strongest all-around open-source Claude Code alternative today — most mature, most model-agnostic, cleanest MIT license, and the most credible architecture for agent development and future self-hosting. Cline remains the best fit for developers who want Claude Code-like behavior inside an existing VS Code workflow, with the deepest MCP ecosystem and the most transparent human-in-the-loop design, though it lacks a fully autonomous background mode. Qwen Code is the most legally unambiguous fully open, self-hostable stack (Apache 2.0 tool and Apache 2.0 model weights). Mimo Code is technically capable and genuinely open-source (MIT) but is an unproven, days-old release with vendor-authored benchmark claims. Z Code carries the most adoption risk: its underlying GLM models are open, but the ZCode application itself has not been confirmed as open source in any primary source reviewed, and its best model tier requires a paid subscription — undercutting the "free and open-source" premise for MorpheLabs' purposes.</p>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="s2">
+    <h2><span class="num">02</span>Platform Deep Dives</h2>
+    <p class="lede">Each platform assessed on overview, model support, architecture, licensing, community signals, and analyst-scored strengths/weaknesses.</p>
+
+    <!-- MIMO CODE -->
+    <div class="card">
+      <div class="platform-header"><h3>1. Mimo Code</h3><span class="badge warning">Early Stage</span></div>
+      <p><strong>Overview.</strong> Mimo Code (MiMoCode) is Xiaomi's first open-source, terminal-native AI coding agent, built by the Xiaomi MiMo AI team. <cite index="5-2">It was announced on June 10, 2026 as MiMo Code V0.1.0</cite>, positioned as a coding partner capable of reading code, editing files, running commands, and maintaining project understanding across long sessions. It is a genuinely new entrant — roughly six weeks old at the time of this report — and multiple community forks and unofficial variants (e.g., MiMo-CLI, mimo-code by third-party developers) have already appeared, which is a sign of interest but also of ecosystem fragmentation this early.</p>
+      <div class="field-grid">
+        <div class="field"><span class="k">Default model</span><span class="v">MiMo-V2.5 (1M-token context)</span></div>
+        <div class="field"><span class="k">BYOK support</span><span class="v">Yes — any mainstream LLM API</span></div>
+        <div class="field"><span class="k">Local / Ollama support</span><span class="v">Not confirmed in official docs</span></div>
+        <div class="field"><span class="k">Terminal / IDE</span><span class="v">Terminal-native + emerging Web UI</span></div>
+        <div class="field"><span class="k">MCP support</span><span class="v">Yes — stdio MCP tools</span></div>
+        <div class="field"><span class="k">Memory system</span><span class="v">Persistent, self-improving memory layer</span></div>
+        <div class="field"><span class="k">License</span><span class="v">MIT (source) + separate Use Restrictions</span></div>
+        <div class="field"><span class="k">Self-hostable</span><span class="v">Harness yes; model weights not verified open</span></div>
+      </div>
+      <div class="claimbox vendor"><div class="lbl">Vendor claim</div><cite index="5-1">Xiaomi states MiMo Code outperforms Claude Code on long-horizon, multi-step tasks exceeding 200 steps, based on an internal beta and a survey of 576 developers</cite>.</div>
+      <div class="claimbox independent"><div class="lbl">Independent finding</div>This benchmark claim originates from Xiaomi's own release materials and beta program; no independent third-party benchmark reproducing this result was located at time of writing. <cite index="6-1,4-1">The official GitHub source confirms the MIT license on the code itself, with usage additionally governed by separate "Use Restrictions" and a MiMo Terms of Service for hosted services</cite> — the exact content of those restrictions was not accessible for direct legal review in this pass and should be pulled by counsel before adoption.</div>
+      <div class="claimbox analyst"><div class="lbl">Analyst assessment</div>Technically credible and architecturally interesting (persistent memory, sub-agent "personas," self-modifying tooling), but it is pre-1.0 software from a lab with no track record in developer tools. The layered licensing (MIT + Use Restrictions + separate ToS for hosted inference) needs legal review before any commercial use — "MIT" alone does not tell the whole story here.</div>
+      <div class="sw-grid">
+        <div class="sw-col strengths"><h4>Strengths</h4><ul><li>Genuinely open MIT-licensed source</li><li>1M-token context and long-horizon design focus</li><li>Free-for-limited-time access to a capable multimodal model</li><li>Rapid feature velocity (skills, hooks, sub-agent messaging)</li></ul></div>
+        <div class="sw-col weaknesses"><h4>Weaknesses</h4><ul><li>~6 weeks old; no enterprise track record</li><li>Vendor-authored benchmarks, not independently verified</li><li>Use Restrictions layer adds licensing ambiguity</li><li>Ecosystem already fragmenting across unofficial forks</li></ul></div>
+      </div>
+      <div class="source-note">Production readiness: <strong>Low</strong> — suitable for evaluation sandboxes only at this stage.</div>
+    </div>
+
+    <!-- Z CODE -->
+    <div class="card">
+      <div class="platform-header"><h3>2. Z Code (ZCode)</h3><span class="badge danger">Highest Risk</span></div>
+      <p><strong>Overview.</strong> ZCode is Z.ai's (formerly Zhipu AI) desktop "Agentic Development Environment," built around the company's GLM-5.2 model. <cite index="12-2,12-3">Z.ai officially launched ZCode as a free desktop application available on macOS, Windows, and Linux, supporting bring-your-own-key configuration for third-party models and offering a usage-quota bonus for GLM Coding Plan subscribers</cite>. It targets long-running, multi-step "Goals" rather than single prompts, and is distinctive for allowing tasks to be triggered remotely through chat apps.</p>
+      <div class="field-grid">
+        <div class="field"><span class="k">Default model</span><span class="v">GLM-5.2 (Z.ai / BigModel)</span></div>
+        <div class="field"><span class="k">BYOK support</span><span class="v">Yes — Anthropic, OpenAI, OpenRouter, MiMo, DeepSeek, more</span></div>
+        <div class="field"><span class="k">Local / Ollama support</span><span class="v">Not confirmed for the ZCode app itself</span></div>
+        <div class="field"><span class="k">Terminal / IDE</span><span class="v">Standalone desktop app (not terminal-native)</span></div>
+        <div class="field"><span class="k">MCP support</span><span class="v">Yes</span></div>
+        <div class="field"><span class="k">Memory / sub-agents</span><span class="v">"Goal" construct; multi-agent collaboration referenced</span></div>
+        <div class="field"><span class="k">License (app)</span><span class="v">Not confirmed open source</span></div>
+        <div class="field"><span class="k">License (GLM-5.2 model)</span><span class="v">MIT (open weights)</span></div>
+      </div>
+      <div class="claimbox vendor"><div class="lbl">Vendor claim</div><cite index="16-1">Coverage describes ZCode as "open-source," and notes the model behind it is MIT-licensed and trained on Chinese chips, ranking near the top of independent leaderboards</cite>. Z.ai's own marketing frames ZCode as free and positions GLM-5.2 as a low-cost, unrestricted alternative to Anthropic's offerings.</div>
+      <div class="claimbox independent"><div class="lbl">Independent finding</div>No official ZCode source-code repository was located during this research pass — Z.ai's public GitHub organization hosts model weights and SDKs (GLM-4.5, GLM-V, GLM-5, etc.), not the ZCode application itself. <cite index="17-1,17-2">Independent reviews describe ZCode as an application layered on top of BYOK model access, MCP, and mobile/chat control, and specifically flag that teams with strict data policies should review the privacy policy and provider routing carefully before adoption</cite>. <cite index="11-3">Running the flagship GLM-5.2 model at "Max" tier requires a paid GLM Coding Plan (Lite $18/mo, Pro $72/mo, Max $160/mo), with no free tier for the plan itself</cite> — meaning ongoing use is not actually free once trial quota is exhausted.</div>
+      <div class="claimbox analyst"><div class="lbl">Analyst assessment</div>There is a meaningful gap between "GLM-5.2 the model is open" and "ZCode the application is open source." MorpheLabs should treat the "open-source" label applied to ZCode by secondary sources with skepticism until Z.ai publishes and licenses the application's own source. Combined with subscription-gated top-tier model access and a data-routing model that depends on Z.ai/BigModel infrastructure, ZCode is the weakest fit among the five for a company prioritizing self-hosting and license clarity.</div>
+      <div class="sw-grid">
+        <div class="sw-col strengths"><h4>Strengths</h4><ul><li>GLM-5.2 model itself is strong and openly licensed</li><li>Distinctive remote/mobile "Goal" trigger workflow</li><li>Broad BYOK provider list, including Anthropic and OpenAI</li><li>Polished desktop UX vs. terminal-only competitors</li></ul></div>
+        <div class="sw-col weaknesses"><h4>Weaknesses</h4><ul><li>Application license not confirmed open source</li><li>Full model capability gated behind paid subscription tiers</li><li>No terminal-native or headless mode confirmed</li><li>Data routing through Chinese cloud infrastructure raises enterprise privacy questions</li></ul></div>
+      </div>
+      <div class="source-note">Production readiness: <strong>Low-Moderate</strong> — usable today, but licensing and data-governance ambiguity make it unsuitable as MorpheLabs' primary platform without further vendor disclosure.</div>
+    </div>
+
+    <!-- QWEN CODE -->
+    <div class="card">
+      <div class="platform-header"><h3>3. Qwen Code</h3><span class="badge success">Cleanest License</span></div>
+      <p><strong>Overview.</strong> Qwen Code is Alibaba's open-source terminal coding agent, forked from Google's Gemini CLI and re-tuned for the Qwen3-Coder model family. <cite index="18-1">It is freely available under the Apache 2.0 license and was designed specifically for agentic programming workflows</cite>. It has matured into one of the more provider-neutral tools in the category, with native VS Code, Zed, and JetBrains integration alongside its terminal core.</p>
+      <div class="field-grid">
+        <div class="field"><span class="k">Default model</span><span class="v">Qwen3-Coder family</span></div>
+        <div class="field"><span class="k">BYOK support</span><span class="v">Yes — OpenAI, Anthropic, Google GenAI formats</span></div>
+        <div class="field"><span class="k">Local / Ollama support</span><span class="v">Yes — self-host open Qwen weights</span></div>
+        <div class="field"><span class="k">Terminal / IDE</span><span class="v">Terminal-native; VS Code / Zed / JetBrains integration</span></div>
+        <div class="field"><span class="k">Free tier</span><span class="v">Qwen OAuth: 1,000 req/day, no per-request token cap</span></div>
+        <div class="field"><span class="k">MCP support</span><span class="v">Yes</span></div>
+        <div class="field"><span class="k">License (tool)</span><span class="v">Apache 2.0</span></div>
+        <div class="field"><span class="k">License (Qwen3-Coder weights)</span><span class="v">Apache 2.0</span></div>
+      </div>
+      <div class="claimbox vendor"><div class="lbl">Vendor claim</div><cite index="18-1">Alibaba markets Qwen3-Coder as delivering industry-leading agentic coding performance rivaling GPT-4o and Claude Sonnet-class models on terminal and coding benchmarks</cite>.</div>
+      <div class="claimbox independent"><div class="lbl">Independent finding</div><cite index="24-1">Independent write-ups note real trade-offs: OAuth-routed free-tier requests can add latency for users outside Asia-Pacific data centers, some users report Claude and GPT-4-class models handle ambiguous instructions more gracefully, and documentation for advanced features is still maturing</cite>. On the positive side, <cite index="26-1">reviewers confirm that because both the CLI and the Qwen models are openly licensed, teams can build an entirely self-hosted, royalty-free setup</cite> — a meaningful differentiator versus Z Code and, to a lesser extent, Mimo Code.
+      </div>
+      <div class="claimbox analyst"><div class="lbl">Analyst assessment</div>Qwen Code is the most legally unambiguous "fully open" option evaluated: Apache 2.0 on both the harness and the default model weights, with no separate use-restriction layer identified. Its main drag is being a fork of Gemini CLI rather than a purpose-built architecture, which shows up as a smaller surface of original agent-specific features (fewer sub-agent and workflow primitives than OpenCode or Mimo Code).</div>
+      <div class="sw-grid">
+        <div class="sw-col strengths"><h4>Strengths</h4><ul><li>Clean Apache 2.0 across tool and default model</li><li>True self-hosting path with no vendor lock-in</li><li>Generous free tier (1,000 req/day, no token cap)</li><li>Multi-provider: works with Anthropic/OpenAI keys too</li></ul></div>
+        <div class="sw-col weaknesses"><h4>Weaknesses</h4><ul><li>Gemini CLI heritage limits architectural originality</li><li>OAuth free-tier latency for non-APAC users</li><li>Thinner sub-agent/workflow feature set than rivals</li><li>Documentation for advanced features still maturing</li></ul></div>
+      </div>
+      <div class="source-note">Production readiness: <strong>Moderate-High</strong> — solid, low-risk choice for teams prioritizing license clarity and self-hosting over cutting-edge agent orchestration features.</div>
+    </div>
+
+    <!-- OPENCODE -->
+    <div class="card">
+      <div class="platform-header"><h3>4. OpenCode</h3><span class="badge success">Most Mature</span></div>
+      <p><strong>Overview.</strong> OpenCode is a Go-based, terminal-native coding agent built by the team behind SST (now rebranded Anomaly). <cite index="34-1,34-2">It crossed 160,000 GitHub stars in early 2026, making it the most popular open-source AI coding agent by a wide margin, with over 7.5 million monthly developers</cite>. It runs a persistent client/server architecture, so sessions can be driven from a terminal, an IDE, a desktop app, or even a mobile client connecting to the same running agent.</p>
+      <div class="field-grid">
+        <div class="field"><span class="k">Default model</span><span class="v">None — fully provider-agnostic (75+ providers)</span></div>
+        <div class="field"><span class="k">BYOK support</span><span class="v">Yes — Anthropic, OpenAI, Google, Bedrock, Azure, Groq, more</span></div>
+        <div class="field"><span class="k">Local / Ollama support</span><span class="v">Yes</span></div>
+        <div class="field"><span class="k">Terminal / IDE</span><span class="v">Terminal-native (Go), plus desktop app</span></div>
+        <div class="field"><span class="k">Architecture</span><span class="v">Persistent server + swappable clients (TUI/mobile)</span></div>
+        <div class="field"><span class="k">MCP / LSP</span><span class="v">MCP support + LSP integration for 20+ languages</span></div>
+        <div class="field"><span class="k">License</span><span class="v">MIT</span></div>
+      </div>
+      <div class="claimbox vendor"><div class="lbl">Vendor claim</div><cite index="33-1">OpenCode's own site states it does not store any of a user's code or context data, positioning it as suitable for privacy-sensitive environments</cite>, and touts its curated "Zen" model marketplace as pre-benchmarked for coding-agent workloads.</div>
+      <div class="claimbox independent"><div class="lbl">Independent finding</div><cite index="28-1,28-2">Independent trackers confirm OpenCode as the most-starred open-source coding agent, distributed via npm, Homebrew, the AUR, and Nix, under a genuine MIT license — but note the project moved from the sst/opencode namespace to anomalyco/opencode after the team's rebrand, which breaks old Docker image references</cite>. <cite index="28-3">More significantly, a January 2026 dispute led Anthropic to force OpenCode to remove Claude Pro/Max subscription login; Claude access still works via a raw Anthropic API key, and OpenAI has since partnered with the project so ChatGPT subscription login works natively</cite>. This is an important operational detail: MorpheLabs should plan to authenticate Claude models via API key/billing, not a personal subscription, if using OpenCode alongside Claude.</div>
+      <div class="claimbox analyst"><div class="lbl">Analyst assessment</div>OpenCode is the clear default choice among fully open-source options on maturity, community size, and architectural ambition. The client/server design is a genuine differentiator for building custom internal tooling on top of it — closer to infrastructure than to a single CLI. The Anthropic subscription-login dispute is worth noting for governance reasons but does not affect API-key-based usage, which is how most enterprises would deploy it anyway.</div>
+      <div class="sw-grid">
+        <div class="sw-col strengths"><h4>Strengths</h4><ul><li>Largest, most active community of any option (900+ contributors)</li><li>True provider neutrality across 75+ models</li><li>Client/server architecture enables custom tooling and remote control</li><li>LSP integration gives the agent real compiler feedback</li></ul></div>
+        <div class="sw-col weaknesses"><h4>Weaknesses</h4><ul><li>Recent rebrand (sst → Anomaly) created migration friction</li><li>Public dispute with Anthropic over subscription auth</li><li>No single default model — more setup decisions upfront</li><li>Fast-moving project; breaking changes between releases</li></ul></div>
+      </div>
+      <div class="source-note">Production readiness: <strong>High</strong> — the most defensible choice for a primary, long-term internal platform today.</div>
+    </div>
+
+    <!-- CLINE -->
+    <div class="card">
+      <div class="platform-header"><h3>5. Cline</h3><span class="badge accent">Best IDE-Native Fit</span></div>
+      <p><strong>Overview.</strong> Cline began life as "Claude Dev" — <cite index="38-2">its VS Code extension ID is still saoudrizwan.claude-dev</cite> — and has grown into one of the most widely used open-source coding agents. <cite index="38-1">It is Apache 2.0 licensed, has over 5 million installs and roughly 61,000+ GitHub stars, and now runs as a sidebar inside VS Code as well as JetBrains, Cursor, Windsurf, Zed, Neovim, and a preview CLI for macOS and Linux</cite>. <cite index="40-1">The project has raised $32M in funding from Emergence and Pace</cite>, signaling a real commercial roadmap behind the open-source core.</p>
+      <div class="field-grid">
+        <div class="field"><span class="k">Default model</span><span class="v">None — BYOK across 30+ providers</span></div>
+        <div class="field"><span class="k">BYOK support</span><span class="v">Yes — Anthropic, OpenAI, DeepSeek, local, more</span></div>
+        <div class="field"><span class="k">Local / Ollama support</span><span class="v">Yes</span></div>
+        <div class="field"><span class="k">Terminal / IDE</span><span class="v">IDE-native (VS Code-family) + CLI 2.0 (headless)</span></div>
+        <div class="field"><span class="k">Architecture</span><span class="v">Plan/Act split; human-in-the-loop approval per action</span></div>
+        <div class="field"><span class="k">MCP support</span><span class="v">Yes — dedicated Marketplace, uncapped tool count</span></div>
+        <div class="field"><span class="k">License</span><span class="v">Apache 2.0</span></div>
+      </div>
+      <div class="claimbox vendor"><div class="lbl">Vendor claim</div>Cline positions itself as offering maximum transparency and control — every file edit and terminal command is surfaced for explicit approval before execution, with real-time cost tracking against the chosen model provider.</div>
+      <div class="claimbox independent"><div class="lbl">Independent finding</div><cite index="42-2">Reviewers confirm Cline's MCP support is uncapped in tool count, versus e.g. Cursor's 40-tool ceiling, which matters for teams building complex integration pipelines across databases, CI/CD, and monitoring</cite>. <cite index="40-2">Independent analysis also flags that Cline is not recommended for teams that want fully autonomous background agents, since human-in-the-loop approval is core to its design, and that its JetBrains support remains an Enterprise-only early access feature rather than generally available</cite>. <cite index="37-2">Cline's main open-source rival in this niche, Roo Code (~24k stars), was archived in May 2026, consolidating IDE-native mindshare toward Cline</cite>.</div>
+      <div class="claimbox analyst"><div class="lbl">Analyst assessment</div>Cline is the strongest choice when the goal is augmenting individual developer workflows inside an existing IDE with maximum auditability. Its human-in-the-loop-by-design posture is a feature for regulated or client-facing engineering work, but a real limitation for unattended automation use cases (e.g., autonomous n8n workflow generation, batch agent tasks) where OpenCode's headless server model or a purpose-built automation-agent framework would fit better.</div>
+      <div class="sw-grid">
+        <div class="sw-col strengths"><h4>Strengths</h4><ul><li>Deepest, most mature MCP marketplace of the five</li><li>Widest IDE reach (VS Code, JetBrains, Cursor, Zed, Neovim)</li><li>Strong funding and commercial backing behind an OSS core</li><li>Best-in-class transparency/approval workflow</li></ul></div>
+        <div class="sw-col weaknesses"><h4>Weaknesses</h4><ul><li>No fully autonomous/background mode — approval required per step</li><li>JetBrains support gated to paid Enterprise early access</li><li>IDE-centric design is a weaker fit for headless CI/automation</li><li>Historic "Claude Dev" branding can confuse governance/licensing reviews</li></ul></div>
+      </div>
+      <div class="source-note">Production readiness: <strong>High</strong> — mature and enterprise-adopted, best suited to interactive developer workflows rather than unattended automation.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="s3">
+    <h2><span class="num">03</span>Feature Comparison</h2>
+    <p class="lede">Consolidated feature matrix across licensing, model flexibility, architecture, and community signals. Star counts and figures are independently reported approximations as of mid-2026 and should be treated as directional, not audited.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Platform</th><th>Company</th><th>License</th><th>Open Source</th><th>Commercial Use</th><th>BYOK</th><th>Local Models</th><th>MCP</th><th>Memory</th><th>Sub-Agents</th><th>Terminal-Native</th><th>IDE Support</th><th>Self-Hostable</th><th>GitHub Stars (approx.)</th><th>Maturity Score</th></tr>
+      <tr><td class="rowlabel">Mimo Code</td><td>Xiaomi</td><td>MIT + Use Restrictions</td><td class="center partial">Partial</td><td class="center partial">Under review</td><td class="center yes">Yes</td><td class="center partial">Unconfirmed</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center partial">Web UI (early)</td><td class="center partial">Harness only</td><td>~12K*</td><td>3 / 10</td></tr>
+      <tr><td class="rowlabel">Z Code</td><td>Z.ai (Zhipu)</td><td>App: unconfirmed / Model: MIT</td><td class="center no">No (app)</td><td class="center partial">Free tier + paid plans</td><td class="center yes">Yes</td><td class="center no">Not confirmed</td><td class="center yes">Yes</td><td class="center partial">"Goals" construct</td><td class="center partial">Referenced, undocumented</td><td class="center no">No (desktop app)</td><td class="center yes">Standalone app</td><td class="center no">Not confirmed</td><td>N/A (app)</td><td>4 / 10</td></tr>
+      <tr><td class="rowlabel">Qwen Code</td><td>Alibaba</td><td>Apache 2.0</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center partial">Basic</td><td class="center partial">Limited</td><td class="center yes">Yes</td><td class="center yes">VS Code / Zed / JetBrains</td><td class="center yes">Yes</td><td>~17K</td><td>7 / 10</td></tr>
+      <tr><td class="rowlabel">OpenCode</td><td>Anomaly (ex-SST)</td><td>MIT</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes (75+)</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes (session persistence)</td><td class="center partial">Build/Plan agents</td><td class="center yes">Yes</td><td class="center yes">Desktop + mobile client</td><td class="center yes">Yes</td><td>~160K</td><td>9 / 10</td></tr>
+      <tr><td class="rowlabel">Cline</td><td>Cline Inc.</td><td>Apache 2.0</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes (30+)</td><td class="center yes">Yes</td><td class="center yes">Yes (marketplace)</td><td class="center partial">Checkpoints</td><td class="center partial">Emerging (SDK)</td><td class="center partial">CLI 2.0 (preview)</td><td class="center yes">VS Code / JetBrains / Cursor / Zed</td><td class="center yes">Yes</td><td>~62K</td><td>8 / 10</td></tr>
+    </table>
+    </div>
+    <p class="source-note">*Mimo Code star count is drawn from a single tertiary blog source and could not be cross-verified against the official repository at time of writing; treat as low-confidence.</p>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="s4">
+    <h2><span class="num">04</span>Developer Experience Analysis</h2>
+    <p class="lede">Installation friction, documentation quality, and how much configuration stands between a developer and a working agent.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Platform</th><th>Installation</th><th>Setup Complexity</th><th>Documentation</th><th>Learning Curve</th><th>Customization</th><th>Model Flexibility</th></tr>
+      <tr><td class="rowlabel">Mimo Code</td><td>One-line curl / npm install</td><td>Low-Moderate</td><td>3 / 10 — new, sparse</td><td>Moderate (novel concepts: memory, personas)</td><td>7 / 10 — self-modifying architecture</td><td>6 / 10</td></tr>
+      <tr><td class="rowlabel">Z Code</td><td>Desktop installer (macOS/Win/Linux)</td><td>Low</td><td>5 / 10 — product-page level</td><td>Low — GUI-guided</td><td>4 / 10 — closed app shell</td><td>7 / 10 (BYOK broad)</td></tr>
+      <tr><td class="rowlabel">Qwen Code</td><td>npm install, single command</td><td>Low</td><td>6 / 10 — maturing</td><td>Low — Gemini CLI heritage familiar</td><td>6 / 10</td><td>8 / 10</td></tr>
+      <tr><td class="rowlabel">OpenCode</td><td>curl / npm / brew / AUR / Nix</td><td>Low</td><td>8 / 10 — extensive, versioned</td><td>Moderate (server/client model)</td><td>9 / 10</td><td>10 / 10 (75+ providers)</td></tr>
+      <tr><td class="rowlabel">Cline</td><td>VS Code Marketplace install</td><td>Very Low</td><td>8 / 10 — large community content base</td><td>Low — familiar sidebar UX</td><td>8 / 10 (.clinerules, MCP)</td><td>9 / 10 (30+ providers)</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="s5">
+    <h2><span class="num">05</span>AI Agent Capability Analysis</h2>
+    <p class="lede">Core question: can each platform actually build applications end-to-end — editing files, running commands, calling tools/APIs, spawning sub-agents, and holding state across long or large tasks?</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Capability</th><th>Mimo Code</th><th>Z Code</th><th>Qwen Code</th><th>OpenCode</th><th>Cline</th></tr>
+      <tr><td class="rowlabel">Edit files</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td></tr>
+      <tr><td class="rowlabel">Run terminal commands</td><td class="center yes">Yes</td><td class="center yes">Yes (20+ tools)</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td></tr>
+      <tr><td class="rowlabel">Use MCP tools</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes (uncapped)</td></tr>
+      <tr><td class="rowlabel">Call external APIs</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td><td class="center yes">Yes</td></tr>
+      <tr><td class="rowlabel">Create/manage sub-agents</td><td class="center yes">Yes (personas)</td><td class="center partial">Referenced, undocumented</td><td class="center partial">Limited</td><td class="center yes">Build/Plan agents</td><td class="center partial">Emerging (SDK)</td></tr>
+      <tr><td class="rowlabel">Manage long-running tasks unattended</td><td class="center partial">Designed for it, unproven</td><td class="center partial">"Goals" — remote trigger, not headless</td><td class="center partial">Standard session length</td><td class="center yes">Persistent server sessions</td><td class="center no">Human approval per step by design</td></tr>
+      <tr><td class="rowlabel">Handle large codebases</td><td class="center yes">1M-token context claim</td><td class="center yes">1M-token context (GLM-5.2)</td><td class="center yes">256K native / 1M extrapolated</td><td class="center yes">Model-dependent (75+ options)</td><td class="center yes">Model-dependent</td></tr>
+    </table>
+    </div>
+    <h3>Closest to Claude Code</h3>
+    <p><strong>OpenCode</strong> and <strong>Cline</strong> are the closest analogues to Claude Code in day-to-day behavior — both provide a comparably polished agent loop, real tool execution, and MCP extensibility, with OpenCode closer on the terminal-native, headless-server axis and Cline closer on the IDE-embedded, human-supervised axis. Mimo Code's architecture (persistent memory, sub-agent personas, self-modification) is the most ambitious on paper but is unproven at production scale. Z Code's remote "Goal" triggering is a genuinely novel capability not present in Claude Code, but its desktop-only, subscription-gated design is a narrower product than a general-purpose terminal agent.</p>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="s6">
+    <h2><span class="num">06</span>Security & Enterprise Risk Assessment</h2>
+    <p class="lede">Data privacy, self-hosting capacity, sandboxing/permission controls, and dependency risk for each platform.</p>
+    <div class="risk-grid">
+      <div class="risk-head">Platform</div><div class="risk-head">Data Privacy</div><div class="risk-head">Self-Hosting</div><div class="risk-head">Sandboxing/Permissions</div><div class="risk-head">API/Vendor Dependency</div>
+      <div class="risk-cell" style="background:rgba(245,158,11,0.1); color:var(--warning); font-weight:600;">Mimo Code</div>
+      <div class="risk-cell" style="background:rgba(245,158,11,0.1);">Unclear — separate ToS for hosted inference</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Harness yes; model hosting unclear</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">5-mode permission system present</div>
+      <div class="risk-cell" style="background:rgba(245,158,11,0.1);">Ties to Xiaomi MiMo API by default</div>
+
+      <div class="risk-cell" style="background:rgba(239,68,68,0.1); color:var(--danger); font-weight:600;">Z Code</div>
+      <div class="risk-cell" style="background:rgba(239,68,68,0.1);">Routes through Z.ai/BigModel cloud by default</div>
+      <div class="risk-cell" style="background:rgba(239,68,68,0.1);">Not confirmed self-hostable</div>
+      <div class="risk-cell" style="background:rgba(245,158,11,0.1);">"Full Access" toggle; granularity undocumented</div>
+      <div class="risk-cell" style="background:rgba(239,68,68,0.1);">High — paid tiers required for full capability</div>
+
+      <div class="risk-cell" style="background:rgba(16,185,129,0.1); color:var(--success); font-weight:600;">Qwen Code</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Good — self-host option avoids cloud routing entirely</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Fully self-hostable (Apache 2.0 weights)</div>
+      <div class="risk-cell" style="background:rgba(148,163,184,0.1);">Standard approval flow</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Low — multi-provider, no lock-in</div>
+
+      <div class="risk-cell" style="background:rgba(16,185,129,0.1); color:var(--success); font-weight:600;">OpenCode</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Vendor states no code/context storage</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Fully self-hostable; client/server design built for it</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Build/Plan mode separation</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Low — 75+ providers, MIT</div>
+
+      <div class="risk-cell" style="background:rgba(16,185,129,0.1); color:var(--success); font-weight:600;">Cline</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Local IDE extension; data flows only to chosen provider</div>
+      <div class="risk-cell" style="background:rgba(148,163,184,0.1);">Not a self-hosted server model; runs per-developer</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Best-in-class — explicit per-action approval</div>
+      <div class="risk-cell" style="background:rgba(16,185,129,0.08);">Low — 30+ providers, no default vendor</div>
+    </div>
+    <p><strong>Enterprise readiness note:</strong> None of the five platforms currently offer the equivalent of Claude Code's formal enterprise admin controls (centralized policy, audit logging, managed billing) out of the box. OpenCode's server architecture and Cline's Enterprise JetBrains tier are the closest steps in that direction; Mimo Code and Z Code have no enterprise governance surface publicly documented as of this report.</p>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section id="s7">
+    <h2><span class="num">07</span>Real-World Adoption</h2>
+    <p class="lede">Separating GitHub traction and press coverage (hype) from evidence of actual sustained developer usage (reality).</p>
+    <div class="grid2">
+      <div class="card">
+        <h4>OpenCode — Reality matches the hype</h4>
+        <p><cite index="34-1">Over 160,000 GitHub stars and 7.5 million monthly developers</cite> represents the strongest adoption signal in the category, and the project's public dispute with Anthropic over subscription-login access is itself evidence of a large, engaged user base worth fighting over. <cite index="28-2">Its rebrand from sst to Anomaly did create real migration friction (broken Docker references) that shows up in community discussion</cite> — a normal growing pain for a project at this scale, not a sign of decline.</p>
+      </div>
+      <div class="card">
+        <h4>Cline — Sustained, IDE-anchored growth</h4>
+        <p><cite index="40-1">5M+ installs and $32M in institutional funding indicate durable, not just novelty-driven, adoption</cite>. <cite index="37-2">The archival of its closest open-source rival, Roo Code, in May 2026 further consolidates the IDE-native niche around Cline</cite>, making it a comparatively low-risk long-term bet within its category.</p>
+      </div>
+      <div class="card">
+        <h4>Qwen Code — Steady, less headline-driven</h4>
+        <p>Adoption signals are real but less viral than OpenCode or Cline — it is discussed as a dependable, low-drama option rather than a breakout story. Its star count sits well below OpenCode and Cline, consistent with a solid-but-secondary community position.</p>
+      </div>
+      <div class="card">
+        <h4>Z Code &amp; Mimo Code — Hype outpaces verified reality</h4>
+        <p>Both launches generated significant press attention tied to model releases (GLM-5.2 and MiMo-V2.5 respectively) and geopolitical narratives around U.S. AI access restrictions. <cite index="12-9">Z.ai's launch coincided with a sharp rise in its parent company's market valuation</cite>, which reflects market enthusiasm for the underlying model business, not independently verified developer adoption of the ZCode application specifically. Mimo Code's benchmark claims and star counts currently rest on vendor-supplied or single-source figures with no independent confirmation located in this research pass.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 -->
+  <section id="s8">
+    <h2><span class="num">08</span>MorpheLabs Fit Assessment</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Use Case</th><th>Mimo Code</th><th>Z Code</th><th>Qwen Code</th><th>OpenCode</th><th>Cline</th></tr>
+      <tr><td class="rowlabel">AI Automation Development</td><td class="fit-moderate">Moderate</td><td class="fit-poor">Poor</td><td class="fit-good">Good</td><td class="fit-excellent">Excellent</td><td class="fit-good">Good</td></tr>
+      <tr><td class="rowlabel">n8n Workflow Development</td><td class="fit-moderate">Moderate</td><td class="fit-poor">Poor</td><td class="fit-good">Good</td><td class="fit-excellent">Excellent</td><td class="fit-good">Good</td></tr>
+      <tr><td class="rowlabel">RAG Systems</td><td class="fit-moderate">Moderate</td><td class="fit-poor">Poor</td><td class="fit-good">Good</td><td class="fit-excellent">Excellent</td><td class="fit-good">Good</td></tr>
+      <tr><td class="rowlabel">AI Agents (general)</td><td class="fit-good">Good</td><td class="fit-moderate">Moderate</td><td class="fit-good">Good</td><td class="fit-excellent">Excellent</td><td class="fit-good">Good</td></tr>
+      <tr><td class="rowlabel">Voice Agents</td><td class="fit-moderate">Moderate</td><td class="fit-moderate">Moderate</td><td class="fit-moderate">Moderate</td><td class="fit-good">Good</td><td class="fit-moderate">Moderate</td></tr>
+      <tr><td class="rowlabel">Client Projects</td><td class="fit-poor">Poor</td><td class="fit-poor">Poor</td><td class="fit-good">Good</td><td class="fit-excellent">Excellent</td><td class="fit-excellent">Excellent</td></tr>
+      <tr><td class="rowlabel">Internal Engineering</td><td class="fit-moderate">Moderate</td><td class="fit-poor">Poor</td><td class="fit-good">Good</td><td class="fit-excellent">Excellent</td><td class="fit-excellent">Excellent</td></tr>
+      <tr><td class="rowlabel">Rapid Prototyping</td><td class="fit-good">Good</td><td class="fit-moderate">Moderate</td><td class="fit-good">Good</td><td class="fit-excellent">Excellent</td><td class="fit-excellent">Excellent</td></tr>
+    </table>
+    </div>
+    <h3>Reasoning</h3>
+    <ul>
+      <li><strong>OpenCode</strong> rates "Excellent" across nearly every MorpheLabs category because its server architecture, provider neutrality, and MCP support map directly onto building internal automation platforms, RAG pipelines, and agent frameworks that need to run headless — exactly the profile of AI automation and n8n-adjacent work.</li>
+      <li><strong>Cline</strong> rates "Excellent" for client projects and internal engineering because its per-action approval model is reassuring in client-facing contexts where developers need to explain and justify every change, and its IDE-native feel matches how most engineers already work.</li>
+      <li><strong>Qwen Code</strong> rates "Good" broadly — a safe, capable, low-risk second option, particularly attractive if MorpheLabs wants a fully self-hosted stack independent of any single vendor's cloud.</li>
+      <li><strong>Z Code</strong> rates "Poor" for client and automation work specifically because of its licensing ambiguity and subscription dependency — not because the underlying model is weak, but because the product wrapper is the wrong shape for these use cases today.</li>
+      <li><strong>Mimo Code</strong> rates "Poor" for client work given its immaturity, but "Good" for rapid prototyping where its long-context, self-modifying design can be evaluated at low risk in a sandbox.</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 9 -->
+  <section id="s9">
+    <h2><span class="num">09</span>Comparison Matrix & Ranking</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Platform</th><th>Coding Ability</th><th>Agent Ability</th><th>Extensibility</th><th>Self-Hosting</th><th>Enterprise Readiness</th><th>Community</th><th>Documentation</th><th>Cost</th><th>Customization</th><th>Overall Score</th></tr>
+      <tr>
+        <td class="rowlabel">OpenCode</td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:90%;background:var(--success)"></div></div><span class="num">9</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:88%;background:var(--success)"></div></div><span class="num">8.8</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:95%;background:var(--success)"></div></div><span class="num">9.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:95%;background:var(--success)"></div></div><span class="num">9.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:70%;background:var(--warning)"></div></div><span class="num">7</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:98%;background:var(--success)"></div></div><span class="num">9.8</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:80%;background:var(--success)"></div></div><span class="num">8</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:100%;background:var(--success)"></div></div><span class="num">10</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:90%;background:var(--success)"></div></div><span class="num">9</span></div></td>
+        <td><strong style="color:var(--success)">8.9</strong></td>
+      </tr>
+      <tr>
+        <td class="rowlabel">Cline</td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:88%;background:var(--success)"></div></div><span class="num">8.8</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:78%;background:var(--accent)"></div></div><span class="num">7.8</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:88%;background:var(--success)"></div></div><span class="num">8.8</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:60%;background:var(--warning)"></div></div><span class="num">6</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:75%;background:var(--accent)"></div></div><span class="num">7.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:90%;background:var(--success)"></div></div><span class="num">9</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:85%;background:var(--success)"></div></div><span class="num">8.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:100%;background:var(--success)"></div></div><span class="num">10</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:85%;background:var(--success)"></div></div><span class="num">8.5</span></div></td>
+        <td><strong style="color:var(--accent)">8.2</strong></td>
+      </tr>
+      <tr>
+        <td class="rowlabel">Qwen Code</td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:75%;background:var(--accent)"></div></div><span class="num">7.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:65%;background:var(--warning)"></div></div><span class="num">6.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:75%;background:var(--accent)"></div></div><span class="num">7.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:95%;background:var(--success)"></div></div><span class="num">9.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:60%;background:var(--warning)"></div></div><span class="num">6</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:55%;background:var(--warning)"></div></div><span class="num">5.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:65%;background:var(--warning)"></div></div><span class="num">6.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:95%;background:var(--success)"></div></div><span class="num">9.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:65%;background:var(--warning)"></div></div><span class="num">6.5</span></div></td>
+        <td><strong style="color:var(--accent)">7.2</strong></td>
+      </tr>
+      <tr>
+        <td class="rowlabel">Mimo Code</td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:65%;background:var(--warning)"></div></div><span class="num">6.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:70%;background:var(--warning)"></div></div><span class="num">7</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:60%;background:var(--warning)"></div></div><span class="num">6</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:50%;background:var(--warning)"></div></div><span class="num">5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:25%;background:var(--danger)"></div></div><span class="num">2.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:35%;background:var(--danger)"></div></div><span class="num">3.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:30%;background:var(--danger)"></div></div><span class="num">3</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:100%;background:var(--success)"></div></div><span class="num">10</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:70%;background:var(--warning)"></div></div><span class="num">7</span></div></td>
+        <td><strong style="color:var(--warning)">5.6</strong></td>
+      </tr>
+      <tr>
+        <td class="rowlabel">Z Code</td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:75%;background:var(--accent)"></div></div><span class="num">7.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:65%;background:var(--warning)"></div></div><span class="num">6.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:55%;background:var(--warning)"></div></div><span class="num">5.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:20%;background:var(--danger)"></div></div><span class="num">2</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:20%;background:var(--danger)"></div></div><span class="num">2</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:40%;background:var(--danger)"></div></div><span class="num">4</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:45%;background:var(--warning)"></div></div><span class="num">4.5</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:40%;background:var(--danger)"></div></div><span class="num">4</span></div></td>
+        <td><div class="scorebar"><div class="track"><div class="fill" style="width:30%;background:var(--danger)"></div></div><span class="num">3</span></div></td>
+        <td><strong style="color:var(--danger)">4.3</strong></td>
+      </tr>
+    </table>
+    </div>
+    <h3>Final Ranking</h3>
+    <ol style="margin-left:20px;">
+      <li><strong>OpenCode</strong> — 8.9</li>
+      <li><strong>Cline</strong> — 8.2</li>
+      <li><strong>Qwen Code</strong> — 7.2</li>
+      <li><strong>Mimo Code</strong> — 5.6</li>
+      <li><strong>Z Code</strong> — 4.3</li>
+    </ol>
+  </section>
+
+  <!-- SECTION 10 -->
+  <section id="s10">
+    <h2><span class="num">10</span>Final Recommendation</h2>
+    <div class="verdict">
+      <div class="eyebrow">Verdict</div>
+      <h2>Adopt OpenCode as MorpheLabs' primary Claude Code alternative; pair with Cline for IDE-native and client-facing work.</h2>
+      <p>OpenCode wins on the combination that matters most for MorpheLabs — a genuinely open MIT license, the largest and most active community, true provider neutrality, and an architecture built for exactly the kind of internal automation and agent-development infrastructure MorpheLabs wants to build toward. Cline is the strongest complementary tool for developer-in-the-loop and client-demo scenarios where transparency and IDE integration matter more than headless autonomy.</p>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-card"><div class="cat">Best Overall Platform</div><div class="winner">OpenCode</div><div class="why">Highest overall score; most mature, most model-agnostic, cleanest license.</div></div>
+      <div class="rec-card"><div class="cat">Best For MorpheLabs</div><div class="winner">OpenCode</div><div class="why">Server architecture maps directly onto automation & agent-platform ambitions.</div></div>
+      <div class="rec-card"><div class="cat">Best For n8n Development</div><div class="winner">OpenCode</div><div class="why">Headless, scriptable, MCP-native — fits workflow-automation tooling.</div></div>
+      <div class="rec-card"><div class="cat">Best For AI Agents</div><div class="winner">OpenCode</div><div class="why">Build/Plan sub-agent model plus 75+ provider flexibility.</div></div>
+      <div class="rec-card"><div class="cat">Best For Self-Hosting</div><div class="winner">Qwen Code</div><div class="why">Apache 2.0 tool + Apache 2.0 model weights, zero vendor lock-in.</div></div>
+      <div class="rec-card"><div class="cat">Best For Client Demonstrations</div><div class="winner">Cline</div><div class="why">Per-step approval and cost transparency build client trust live.</div></div>
+      <div class="rec-card"><div class="cat">Best Long-Term Bet</div><div class="winner">OpenCode</div><div class="why">Largest community moat; hardest for any single lab to disrupt.</div></div>
+      <div class="rec-card"><div class="cat">Most Overhyped Platform</div><div class="winner">Z Code</div><div class="why">"Open-source" framing outruns confirmed licensing of the app itself.</div></div>
+      <div class="rec-card"><div class="cat">Hidden Gem Platform</div><div class="winner">Qwen Code</div><div class="why">Quietly the cleanest license story of the five, under-discussed vs. rivals.</div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 11 - MorpheLabs Special -->
+  <section id="s11">
+    <h2><span class="num">11</span>MorpheLabs Adoption Plan — If Only One Platform</h2>
+    <p class="lede">If MorpheLabs could adopt exactly one platform tomorrow, this analyst recommends <strong>OpenCode</strong>.</p>
+    <div class="card">
+      <h3>Why OpenCode</h3>
+      <p>It is the only evaluated platform that simultaneously satisfies all five of MorpheLabs' stated needs — internal development, AI automation, agent development, client work, and future self-hosted infrastructure — without a licensing asterisk. Its client/server design means MorpheLabs can start with individual developers running it locally and grow toward a shared, internally-hosted OpenCode instance that other tools (n8n, internal dashboards, mobile apps) connect into, without switching platforms later.</p>
+      <div class="grid2">
+        <div>
+          <h4>Expected Benefits</h4>
+          <ul>
+            <li>Zero licensing cost; budget redirected to model usage (Anthropic, OpenAI, or open-weight models via BYOK)</li>
+            <li>No single-vendor dependency — model choice stays flexible as the market shifts</li>
+            <li>Foundation for a future internal "MorpheLabs Agent Platform" built on OpenCode's server API</li>
+            <li>Largest community for troubleshooting, plugins, and hiring familiarity</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Expected Risks</h4>
+          <ul>
+            <li>Fast-moving project — breaking changes require ongoing maintenance attention</li>
+            <li>Recent rebrand (Anomaly) adds short-term documentation/tooling drift</li>
+            <li>No formal enterprise governance layer yet — MorpheLabs must build its own policy/audit wrapper</li>
+            <li>No default model means initial model-selection and cost-governance work is required upfront</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Implementation Effort</h4>
+      <p><strong>Moderate.</strong> Installation itself is trivial (single command); the real effort is in provider/key management, internal policy for permission modes, and deciding which team workflows migrate first. Estimated 2–3 engineer-weeks to reach a supported internal rollout.</p>
+      <h4>Required Infrastructure</h4>
+      <ul>
+        <li>API keys/billing for chosen model provider(s) — Anthropic and/or OpenAI recommended as primary, with an open-weight model (Qwen3-Coder or GLM) as a cost-control fallback via BYOK</li>
+        <li>A lightweight internal server/VM to host a shared OpenCode server instance for team-wide session persistence and future mobile/remote access</li>
+        <li>Secrets management for provider keys (existing MorpheLabs vault/secret store)</li>
+        <li>Internal Slack/Tag or ticketing hook for MCP-based automation integrations</li>
+      </ul>
+      <h4>Expected ROI</h4>
+      <p>Primary ROI comes from eliminating per-seat coding-agent subscription costs (relevant at MorpheLabs' team size) while retaining Claude Code-comparable capability via API-key billing, plus optionality to route lower-stakes tasks to cheaper open-weight models. Secondary ROI comes from building reusable internal automation on top of OpenCode's server architecture rather than a closed platform, reducing future migration risk.</p>
+    </div>
+
+    <h3>90-Day Adoption Roadmap</h3>
+    <div class="roadmap">
+      <div class="phase">
+        <div class="ptitle">Days 1–14: Pilot & Governance</div>
+        <div class="pdays">Phase 1</div>
+        <p>Stand up OpenCode for a 3–5 person pilot group across one internal and one client project. Define provider/key policy, permission-mode defaults, and a basic usage-cost dashboard. Legal review of MIT terms (low risk, but confirm no conflicting client contract clauses).</p>
+      </div>
+      <div class="phase">
+        <div class="ptitle">Days 15–35: Shared Server & MCP Integrations</div>
+        <div class="pdays">Phase 2</div>
+        <p>Deploy a shared internal OpenCode server instance. Connect first MCP integrations (Git hosting, ticketing, internal docs). Begin parallel evaluation of Cline for client-facing engagements and Qwen Code as a self-hosted fallback for cost-sensitive or offline scenarios.</p>
+      </div>
+      <div class="phase">
+        <div class="ptitle">Days 36–60: Team-Wide Rollout</div>
+        <div class="pdays">Phase 3</div>
+        <p>Expand access to all engineering staff. Publish internal usage guidelines (model selection, cost thresholds, permission modes for client vs. internal repos). Begin n8n/automation-focused pilots leveraging OpenCode's headless server mode.</p>
+      </div>
+      <div class="phase">
+        <div class="ptitle">Days 61–90: Optimize & Formalize</div>
+        <div class="pdays">Phase 4</div>
+        <p>Review cost and productivity data from the pilot; formalize OpenCode as the default platform in engineering onboarding docs. Reassess Mimo Code and Z Code at the 90-day mark — both are moving fast and may mature into viable secondary options as licensing and enterprise features clarify.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Methodology note:</strong> This report separates Vendor Claims (statements from the platform's own team or marketing), Independent Findings (third-party reviews, community reporting, and cross-checked technical documentation), and Analyst Assessment (this report's own synthesis and judgment) throughout Section 2. GitHub star counts, funding figures, and adoption metrics are as reported by the cited sources near the report date and were not independently re-verified against live repository data; treat directional comparisons as more reliable than exact figures. Licensing summaries are not a substitute for formal legal review — MorpheLabs' legal team should confirm license terms, especially for Mimo Code's "Use Restrictions" and Z Code's application-level licensing, before any commercial deployment.</p>
+    <p style="margin-top:12px;">Prepared for internal MorpheLabs engineering leadership use. Not for external distribution.</p>
+  </footer>
+</main>
+</div>
+
+<script>
+// Scrollspy for sidebar nav
+const links = document.querySelectorAll('#toc a');
+const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+function onScroll(){
+  let idx = 0;
+  const y = window.scrollY + 120;
+  sections.forEach((s,i)=>{ if(s && s.offsetTop <= y) idx = i; });
+  links.forEach(l=>l.classList.remove('active'));
+  if(links[idx]) links[idx].classList.add('active');
+}
+window.addEventListener('scroll', onScroll);
+onScroll();
+</script>
+</body>
+</html>
